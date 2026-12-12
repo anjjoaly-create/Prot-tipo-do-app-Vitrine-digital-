@@ -1,0 +1,3 @@
+/* Configuração do Supabase */
+const SUPABASE_URL='https://vrteyxcahsihbdobyrdm.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZydGV5eGNhaHNpaGJkb2J5cmRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMzUzOTksImV4cCI6MjEwNzgxMTM5OX0.Trhd33TqklinB_-MinBjNDBaDbZaU1Xu9SJjUlXR0ps';
