@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Alegreya:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+<section class="screen" id="login">
+  <div class="hero" aria-hidden="true">🛍️</div>
+  <p class="logo" style="text-align:center">Meu Catálogo</p>
+  <p class="sub">Encontre o que você precisa</p>
+  <input id="l-email" type="email" placeholder="E-MAIL:" aria-label="E-mail" autocomplete="email">
+  <input id="l-senha" type="password" placeholder="SENHA:" aria-label="Senha" autocomplete="current-password">
+  <button class="btn mag" id="b-criar" style="text-align:left">CRIAR CONTA</button>
+  <p class="err" id="l-err" role="alert"></p>
+  <button class="btn" id="b-entrar" style="margin-top:50px">ENTRAR</button>
+</section>
+
+<section class="screen green" id="cad" hidden>
+  <h1 style="text-align:right">Cadastro</h1>
+  <input id="c-email" type="email" placeholder="E-mail:" aria-label="E-mail" autocomplete="email">
+  <input id="c-nome" placeholder="Nome:" aria-label="Nome">
+  <input id="c-tel" type="tel" placeholder="Telefone (WhatsApp com DDD):" aria-label="Telefone">
+  <div class="radios" role="radiogroup" aria-label="Tipo de cliente">
+    <span>Tipo de cliente:</span>
+    <label><input type="radio" name="tipo" value="cliente" checked> Cliente</label>
+    <label><input type="radio" name="tipo" value="fornecedor"> Fornecedor</label>
+  </div>
+  <div id="forn" hidden>
+    <input id="c-end" placeholder="Endereço:" aria-label="Endereço">
+    <select id="c-cat" aria-label="Categoria"></select>
+    <input id="c-nova" placeholder="Nome da nova categoria:" aria-label="Nova categoria" hidden>
+    <h2 style="margin-top:6px">Produtos ofertados</h2>
+    <div id="prows"></div>
+    <button class="link" id="b-add" type="button">+ Adicionar outro produto</button>
+  </div>
+  <input id="c-senha" type="password" placeholder="Senha (mínimo 6 caracteres):" aria-label="Senha" autocomplete="new-password">
+  <p class="err" id="c-err" role="alert"></p>
+  <button class="btn" id="b-concluir">Concluir cadastro</button>
+  <button class="link" id="b-voltar-login" type="button">Já tenho conta</button>
+  <p class="logo">Meu Catálogo</p>
+</section>
+
+<section class="screen proc" id="proc" hidden><div class="center"><h2>PROCESSANDO ...</h2><p class="sub" style="margin:0">Encontre o que você precisa</p><p class="logo">Meu Catálogo</p></div></section>
+
+<section class="screen" id="menu" hidden>
+  <div class="top">
+    <button class="chip" id="b-conta" hidden aria-label="Abrir e editar meu perfil"><span class="av" id="b-conta-av" aria-hidden="true">👤</span><span class="nm" id="b-conta-nm">Meu perfil</span></button>
+    <p class="logo">Meu Catálogo</p>
+  </div>
+  <input class="search" id="busca" type="search" placeholder="Pesquisar aqui" aria-label="Pesquisar" style="margin-top:12px">
+  <div id="secoes"></div>
+  <button class="btn mag sair" id="b-sair">Sair</button>
+</section>
+
+<section class="screen green" id="conta" hidden>
+  <p class="logo">Meu Catálogo</p>
+  <h1>Meu perfil</h1>
+  <span class="badge" id="m-tipo"></span>
+  <div class="foto-box">
+    <div class="avatar" id="m-av" aria-hidden="true">👤</div>
+    <div class="foto-acts">
+      <input id="m-foto" type="file" accept="image/*" hidden>
+      <button class="btn sky" id="m-foto-btn" type="button">Adicionar foto</button>
+      <button class="link" id="m-foto-rm" type="button" hidden>Remover foto</button>
+    </div>
+  </div>
+  <p class="err" id="m-ferr" role="status"></p>
+  <label class="lbl" for="m-email">E-mail (não pode ser alterado)</label>
+  <div class="ro" id="m-email"></div>
+  <label class="lbl" for="m-nome">Nome</label>
+  <input id="m-nome" placeholder="Nome:" aria-label="Nome" autocomplete="name">
+  <label class="lbl" for="m-tel">Telefone (WhatsApp com DDD)</label>
+  <input id="m-tel" type="tel" placeholder="Telefone (WhatsApp com DDD):" aria-label="Telefone" autocomplete="tel">
+  <div id="m-forn">
+    <label class="lbl" for="m-end">Endereço</label>
+    <input id="m-end" placeholder="Endereço:" aria-label="Endereço">
+    <label class="lbl" for="m-cat">Categoria</label>
+    <select id="m-cat" aria-label="Categoria"></select>
+    <input id="m-nova" placeholder="Nome da nova categoria:" aria-label="Nova categoria" hidden>
+  </div>
+  <p class="err" id="m-err" role="alert"></p>
+  <button class="btn" id="m-salvar">Salvar alterações</button>
+
+  <button class="link" id="m-senha-t" type="button" aria-expanded="false">Alterar minha senha</button>
+  <div class="senha-box" id="m-senha-box" hidden>
+    <input id="m-s1" type="password" placeholder="Nova senha (mínimo 6 caracteres):" aria-label="Nova senha" autocomplete="new-password">
+    <input id="m-s2" type="password" placeholder="Repita a nova senha:" aria-label="Repita a nova senha" autocomplete="new-password">
+    <p class="err" id="m-serr" role="alert"></p>
+    <button class="btn" id="m-senha-ok" type="button">Salvar nova senha</button>
+  </div>
+
+  <div id="m-prodsec">
+    <h2>Meus produtos</h2>
+    <p class="err" id="m-st" role="status"></p>
+    <div id="m-prods"></div>
+    <button class="btn mag" id="m-novo" type="button">+ Adicionar produto</button>
+  </div>
+  <button class="btn sky" id="m-voltar" type="button">voltar</button>
+</section>
+
+<section class="screen" id="perfil" hidden></section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
