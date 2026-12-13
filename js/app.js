@@ -1,4 +1,4 @@
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb=supabase.createClient(sb_publishable_3ZbG2X9QRo8LRLIRIwDZPg_GYsnbzHo);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CATS=['Cosméticos','Estética','Serviços de Jardinagem','Carnes e Pescados'];
